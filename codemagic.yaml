@@ -1,13 +1,15 @@
 # NW Patcher: builds the patches bundle, puts it inside the app, builds and signs the APK.
+# Runs on Codemagic's free Mac machine (mac_mini_m2).
 #
-# One-time setup in Codemagic (Teams > Personal account > Environment variables):
-#   group "nw_secrets":  GITHUB_ACTOR = your GitHub username
-#                        GITHUB_TOKEN = a classic PAT with the read:packages scope (Secure)
+# One-time setup in Codemagic:
+#   Environment variables, group "nw_secrets":
+#       GITHUB_ACTOR = your GitHub username
+#       GITHUB_TOKEN = classic token with the read:packages scope (Secure)
 #   Code signing identities > Android keystores: the keystore named  nightwalker_keystore
 workflows:
   nw-patcher:
     name: NW Patcher (release APK)
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     max_build_duration: 120
     environment:
       groups:
@@ -28,18 +30,31 @@ workflows:
       - name: Install JDK 17 and 25 (toolchains for the embedded JVMs)
         script: |
           set -e
+          OS=linux
+          if [ "$(uname -s)" = "Darwin" ]; then OS=mac; fi
+          ARCH=x64
+          case "$(uname -m)" in arm64|aarch64) ARCH=aarch64 ;; esac
           mkdir -p "$HOME/jdks"
           for v in 17 25; do
-            curl -fsSL "https://api.adoptium.net/v3/binary/latest/$v/ga/linux/x64/jdk/hotspot/normal/eclipse" -o "/tmp/jdk$v.tar.gz"
+            curl -fsSL "https://api.adoptium.net/v3/binary/latest/$v/ga/$OS/$ARCH/jdk/hotspot/normal/eclipse" -o "/tmp/jdk$v.tar.gz"
             mkdir -p "$HOME/jdks/$v"
             tar -xzf "/tmp/jdk$v.tar.gz" -C "$HOME/jdks/$v" --strip-components=1
+            JHOME="$HOME/jdks/$v"
+            if [ -d "$JHOME/Contents/Home" ]; then JHOME="$JHOME/Contents/Home"; fi
+            "$JHOME/bin/java" -version
+            echo "JAVA_HOME_${v}_X64=$JHOME" >> "$CM_ENV"
           done
-          echo "JAVA_HOME_17_X64=$HOME/jdks/17" >> "$CM_ENV"
-          echo "JAVA_HOME_25_X64=$HOME/jdks/25" >> "$CM_ENV"
-      - name: Android SDK pieces
+      - name: Accept Android SDK licenses
         script: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "cmake;3.22.1" > /dev/null
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}"
+          echo "Android SDK: $SDK"
+          mkdir -p "$SDK/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n84831b9409646a918e30573bab4c9c91346d8abd" > "$SDK/licenses/android-sdk-license"
+          printf "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$SDK/licenses/android-sdk-preview-license"
+          # Optional: pre-install cmake when sdkmanager can be found. Gradle downloads it otherwise.
+          SM="$(command -v sdkmanager || ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -n 1 || true)"
+          if [ -n "$SM" ]; then "$SM" "cmake;3.22.1" > /dev/null || true; fi
+          exit 0
       - name: Build the patches bundle (.mpp)
         script: |
           set -e
