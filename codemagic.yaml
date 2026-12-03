@@ -1,0 +1,62 @@
+# NW Patcher: builds the patches bundle, puts it inside the app, builds and signs the APK.
+#
+# One-time setup in Codemagic (Teams > Personal account > Environment variables):
+#   group "nw_secrets":  GITHUB_ACTOR = your GitHub username
+#                        GITHUB_TOKEN = a classic PAT with the read:packages scope (Secure)
+#   Code signing identities > Android keystores: the keystore named  nightwalker_keystore
+workflows:
+  nw-patcher:
+    name: NW Patcher (release APK)
+    instance_type: linux_x2
+    max_build_duration: 120
+    environment:
+      groups:
+        - nw_secrets
+      android_signing:
+        - nightwalker_keystore
+      java: 21
+      vars:
+        _JAVA_OPTIONS: "-Djava.awt.headless=true"
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Install JDK 17 and 25 (toolchains for the embedded JVMs)
+        script: |
+          set -e
+          mkdir -p "$HOME/jdks"
+          for v in 17 25; do
+            curl -fsSL "https://api.adoptium.net/v3/binary/latest/$v/ga/linux/x64/jdk/hotspot/normal/eclipse" -o "/tmp/jdk$v.tar.gz"
+            mkdir -p "$HOME/jdks/$v"
+            tar -xzf "/tmp/jdk$v.tar.gz" -C "$HOME/jdks/$v" --strip-components=1
+          done
+          echo "JAVA_HOME_17_X64=$HOME/jdks/17" >> "$CM_ENV"
+          echo "JAVA_HOME_25_X64=$HOME/jdks/25" >> "$CM_ENV"
+      - name: Android SDK pieces
+        script: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "cmake;3.22.1" > /dev/null
+      - name: Build the patches bundle (.mpp)
+        script: |
+          set -e
+          cd patches-src
+          chmod +x ./gradlew
+          ./gradlew :patches:buildAndroid -PpatchesName="NW Patches" --no-daemon --stacktrace
+      - name: Put the bundle inside the app
+        script: |
+          set -e
+          mkdir -p app/src/main/assets
+          MPP=$(ls patches-src/patches/build/libs/patches-*.mpp | grep -v -- '-sources' | head -n 1)
+          echo "Bundling $MPP"
+          cp "$MPP" app/src/main/assets/patches.mpp
+      - name: Build and sign NW Patcher
+        script: |
+          set -e
+          chmod +x ./gradlew
+          ./gradlew :app:assembleRelease --stacktrace
+    artifacts:
+      - app/build/outputs/apk/release/*.apk

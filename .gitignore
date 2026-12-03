@@ -1,0 +1,10 @@
+.gradle/
+build/
+**/build/
+local.properties
+*.jks
+*.keystore
+.idea/
+.kotlin/
+# the bundle is produced by the build (see codemagic.yaml)
+app/src/main/assets/patches.mpp
