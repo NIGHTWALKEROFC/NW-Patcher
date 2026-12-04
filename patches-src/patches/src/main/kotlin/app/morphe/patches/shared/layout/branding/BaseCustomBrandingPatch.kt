@@ -152,6 +152,7 @@ internal fun baseCustomBrandingPatch(
     originalLauncherIconName: () -> String,
     originalNotificationIconName: String,
     originalAppName: String,
+    defaultAppName: String,
     originalAppPackageName: String,
     isYouTubeMusic: Boolean,
     numberOfPresetAppNames: Int,
@@ -178,6 +179,7 @@ internal fun baseCustomBrandingPatch(
 
     val customName by stringOption(
         key = "customName",
+        default = defaultAppName,
         title = "App name",
         description = "Custom app name."
     )
@@ -212,6 +214,7 @@ internal fun baseCustomBrandingPatch(
 
     val appIconStyle by stringOption(
         key = "appIcon",
+        default = ORIGINAL_USER_ICON_STYLE_NAME,
         values = iconStyleValues,
         title = "App icon",
         description = """
