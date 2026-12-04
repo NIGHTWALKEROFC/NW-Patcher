@@ -180,7 +180,8 @@ private fun AppPatchOptionsSection(
     patchOptionsViewModel: PatchOptionsViewModel,
     moreGroups: @Composable () -> Unit = {}
 ) {
-    val hasBranding = patchOptionsViewModel.getBrandingOptions(packageName) != null
+    // NW Patcher: the custom branding option is not offered, patched apps get their NW name and keep their own icon
+    val hasBranding = false
     val hasHeader = patchOptionsViewModel.getHeaderOptions(packageName) != null
 
     SettingsSection(title = KnownApps.getAppName(packageName), icon = icon) {
