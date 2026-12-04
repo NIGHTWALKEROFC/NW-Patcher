@@ -142,7 +142,6 @@ class PatchFlow(
     private val sourceMuteRepository: SourceMuteRepository,
     private val savedConfiguration: SavedPatchConfiguration,
     private val prefs: PreferencesManager,
-    private val patchOptionsPrefs: com.nw.patcher.domain.manager.PatchOptionsPreferencesManager,
     private val installerManager: InstallerManager,
     private val batchPatchCoordinator: BatchPatchCoordinator,
     private val downloadUrlResolver: DownloadUrlResolver,
@@ -926,16 +925,6 @@ class PatchFlow(
         bundleUid: Int? = chosenBundleUidFor(selectedApp),
         picked: PickedConfiguration? = null
     ) {
-        // NW Patcher: a run needs the app logo the user chose, and does not start without one
-        val logoPath = patchOptionsPrefs.customIconPath(selectedApp.packageName).get()
-        val logoStyle = patchOptionsPrefs.appIconStyle(selectedApp.packageName).get()
-        if (logoPath.isBlank() || logoStyle != com.nw.patcher.domain.manager.PatchOptionKeys.APP_ICON_CUSTOM) {
-            messages.show(R.string.nw_logo_required)
-            selectedApp.discard()
-            endRun()
-            return
-        }
-
         val plan = runPlanner.plan(
             RunRequest(
                 app = selectedApp,
@@ -1336,4 +1325,3 @@ class PatchFlow(
 private fun SelectedApp.discard() {
     if (this is SelectedApp.Local && temporary) file.delete()
 }
-
