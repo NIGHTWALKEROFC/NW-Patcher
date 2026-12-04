@@ -78,6 +78,7 @@ val customBrandingPatch = baseCustomBrandingPatch(
     originalLauncherIconName = { "ic_launcher_release" },
     originalNotificationIconName = "music_push_notification_white",
     originalAppName = "@string/app_launcher_name",
+    defaultAppName = "NWYouTube Music Premium",
     originalAppPackageName = MUSIC_PACKAGE_NAME,
     isYouTubeMusic = true,
     numberOfPresetAppNames = 5,
