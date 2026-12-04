@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/3178
+ * https://github.com/MorpheApp/morphe-patches/pull/4114
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -8,91 +8,59 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
-package app.morphe.patches.music.layout.branding
+package app.morphe.patches.youtube.layout.branding
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.returnEarly
-import app.morphe.patches.music.misc.extension.sharedExtensionPatch
-import app.morphe.patches.music.misc.gms.Constants.MUSIC_MAIN_ACTIVITY_NAME
-import app.morphe.patches.music.misc.gms.Constants.MUSIC_PACKAGE_NAME
-import app.morphe.patches.music.misc.settings.PreferenceScreen
-import app.morphe.patches.music.misc.settings.settingsPatch
-import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
-import app.morphe.patches.shared.layout.branding.EXTENSION_CLASS
 import app.morphe.patches.shared.layout.branding.baseCustomBrandingPatch
-import app.morphe.patches.shared.layout.branding.startupAnimationResourcePatch
-import app.morphe.patches.shared.misc.lottie.lottieAnimationPatch
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-
-private const val STARTUP_ANIMATION_EXTENSION_CLASS =
-    "Lapp/morphe/extension/music/patches/StartupAnimationPatch;"
-
-private val startupAnimationPatch = patch {
-    dependsOn(settingsPatch, lottieAnimationPatch, startupAnimationResourcePatch)
-
-    execute {
-        PreferenceScreen.GENERAL.addPreferences(
-            ListPreference("morphe_splash_screen_style")
-        )
-
-        // The style decides if the original animation, the Morphe animation or none is played.
-        CairoSplashAnimationConfigFingerprint.let {
-            it.method.apply {
-                // The extension decides which animation is played and with which colors.
-                val animationIndex = it.instructionMatches.last().index
-                val animationInstruction = getInstruction<FiveRegisterInstruction>(animationIndex)
-
-                replaceInstruction(
-                    animationIndex,
-                    "invoke-static { v${animationInstruction.registerC}, v${animationInstruction.registerD} }, " +
-                        "$STARTUP_ANIMATION_EXTENSION_CLASS->setSplashAnimationLottie(Lcom/airbnb/lottie/LottieAnimationView;I)V"
-                )
-
-                val checkCastIndex = it.instructionMatches[1].index
-                val register = getInstruction<OneRegisterInstruction>(checkCastIndex).registerA
-
-                // A null view bypasses the startup animation.
-                addInstructions(
-                    checkCastIndex,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->getLottieViewOrNull(Landroid/view/View;)Landroid/view/View;
-                        move-result-object v$register
-                    """
-                )
-            }
-        }
-
-        // With a warm cache the first content is ready before the delayed animation draws a frame.
-        // The end of the animation or the app timeout removes it instead.
-        SplashAnimationContentReadyFingerprint.method.returnEarly()
-    }
-}
+import app.morphe.patches.youtube.layout.theme.splashAnimationPatch
+import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_MAIN_ACTIVITY_NAME
+import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_PACKAGE_NAME
+import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.patches.youtube.misc.settings.PreferenceScreen
+import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
 
 val customBrandingPatch = baseCustomBrandingPatch(
-    originalLauncherIconName = { "ic_launcher_release" },
-    originalNotificationIconName = "music_push_notification_white",
-    originalAppName = "@string/app_launcher_name",
-    defaultAppName = "NWYouTube Music Premium",
-    originalAppPackageName = MUSIC_PACKAGE_NAME,
-    isYouTubeMusic = true,
+    // The launcher icon the app declares in its manifest. Before 21.45 the unused
+    // 'ic_launcher' is the pre-2024 icon and does not match what an unpatched installation shows.
+    originalLauncherIconName = {
+        if (is_21_45_or_greater) "ic_launcher" else "ringo2_ic_launcher"
+    },
+    originalNotificationIconName = "ic_stat_yt_notification_logo",
+    originalAppName = "@string/application_name",
+    defaultAppName = "NWYouTube Premium",
+    originalAppPackageName = YOUTUBE_PACKAGE_NAME,
+    isYouTubeMusic = false,
     numberOfPresetAppNames = 5,
-    mainActivityOnCreateFingerprint = MusicActivityOnCreateFingerprint,
-    mainActivityName = MUSIC_MAIN_ACTIVITY_NAME,
-    activityAliasNameWithIntents = MUSIC_MAIN_ACTIVITY_NAME,
+    mainActivityOnCreateFingerprint = YouTubeActivityOnCreateFingerprint,
+    mainActivityName = YOUTUBE_MAIN_ACTIVITY_NAME,
+    activityAliasNameWithIntents = $$"com.google.android.youtube.app.honeycomb.Shell$HomeActivity",
     preferenceScreen = PreferenceScreen.GENERAL,
+    // Alternative launcher icons that YouTube has but does not show in its settings.
+    // The aliases are numbered like the icons, so an alias can be reused if YouTube
+    // replaces an icon.
+    appLauncherIconNames = {
+        if (is_21_41_or_greater) {
+            mapOf(
+                "youtube_icon1" to "ic_launcher_icon1",
+                "youtube_icon2" to "ic_launcher_icon2",
+                "youtube_icon3" to "ic_launcher_icon3"
+            )
+        } else {
+            emptyMap()
+        }
+    },
 
     block = {
         dependsOn(
             sharedExtensionPatch,
-            startupAnimationPatch
+            // Owns the hook that loads the startup animation.
+            splashAnimationPatch,
+            versionCheckPatch
         )
 
-        compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
+        compatibleWith(COMPATIBILITY_YOUTUBE)
     }
 )
