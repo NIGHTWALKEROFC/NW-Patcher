@@ -72,7 +72,7 @@ const val USE_PATCHES_DIRECT_JSON = true
 const val MORPHE_WEBSITE_HOST = "nw-patcher.invalid"
 const val MORPHE_WEBSITE_URL = "https://$MORPHE_WEBSITE_HOST"
 const val MORPHE_API_URL = "https://api.$MORPHE_WEBSITE_HOST"
-const val COMMUNITY_PATCHES_URL = "https://nw-patcher.invalid"
+const val COMMUNITY_PATCHES_URL = "https://morphe-patches.software"
 
 /** Sent on every request to [MORPHE_API_URL]. */
 const val MORPHE_USER_AGENT = "NW-Patcher/${BuildConfig.VERSION_CODE}"
