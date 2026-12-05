@@ -80,11 +80,11 @@ public class ExternalPoTokenProviderAboutPreference extends Preference {
         Intent intent;
         if (isAvailable()) {
             intent = new Intent();
-            intent.setClassName("app.morphe.pot.helper", "app.morphe.pot.helper.MainActivity");
+            intent.setClassName("app.nw.pot.helper", "app.nw.pot.helper.MainActivity");
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         } else {
             intent = new Intent(Intent.ACTION_VIEW);
-            intent.setData(Uri.parse("https://github.com/MorpheApp/PotHelper/releases/latest"));
+            intent.setData(Uri.parse("https://github.com/NIGHTWALKEROFC/PotHelper-NW/releases/latest"));
         }
         getContext().startActivity(intent);
     }

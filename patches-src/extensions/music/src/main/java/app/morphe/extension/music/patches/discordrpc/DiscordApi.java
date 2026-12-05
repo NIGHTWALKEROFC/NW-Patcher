@@ -34,7 +34,7 @@ public final class DiscordApi {
      */
     static final String APPLICATION_ID = "1520733289256845464";
 
-    static final String USER_AGENT = "Morphe";
+    static final String USER_AGENT = "NW";
 
     private static final String API_URL = "https://discord.com/api/v10/";
     private static final int TIMEOUT_MS = 10_000;

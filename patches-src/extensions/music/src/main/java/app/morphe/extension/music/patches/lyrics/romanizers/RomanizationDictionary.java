@@ -65,7 +65,7 @@ public final class RomanizationDictionary {
             connection = (HttpURLConnection) new URL(url).openConnection();
             connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
             connection.setReadTimeout(READ_TIMEOUT_MS);
-            connection.setRequestProperty("User-Agent", "MorpheMusic");
+            connection.setRequestProperty("User-Agent", "NWMusic");
             // Android adds gzip by default: the header then reports the compressed length while
             // the stream yields decompressed bytes, which breaks the length check below.
             connection.setRequestProperty("Accept-Encoding", "identity");

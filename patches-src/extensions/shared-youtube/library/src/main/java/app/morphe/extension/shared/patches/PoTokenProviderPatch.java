@@ -39,7 +39,7 @@ public class PoTokenProviderPatch {
     }
 
     private static final String PO_TOKEN_SERVICE_SUFFIX = ".potokens.service.START";
-    private static final String PO_TOKEN_HELPER_PACKAGE_NAME = "app.morphe.pot.helper";
+    private static final String PO_TOKEN_HELPER_PACKAGE_NAME = "app.nw.pot.helper";
     private static final String PO_TOKEN_HELPER_SERVICE_ACTION = PO_TOKEN_HELPER_PACKAGE_NAME + PO_TOKEN_SERVICE_SUFFIX;
     private static final Uri PO_TOKEN_HELPER_CONTENT_AUTHORITIES;
     /**

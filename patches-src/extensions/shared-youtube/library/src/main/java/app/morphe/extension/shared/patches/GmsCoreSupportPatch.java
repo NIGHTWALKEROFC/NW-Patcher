@@ -74,6 +74,11 @@ public class GmsCoreSupportPatch {
                 .setPackage(GMS_CORE_PACKAGE_NAME);
         return context.getPackageManager().resolveService(intent, 0) != null;
     }
+    /**
+     * NW Patcher: page that explains and links the download of MicroG NW.
+     */
+    private static final String MICROG_NW_PAGE_URL
+            = "https://nightwalker0.blogspot.com/2026/12/microg-nw.html";
     private static final String DONT_KILL_MY_APP_URL
             = "https://dontkillmyapp.com/";
     private static final Route DONT_KILL_MY_APP_MANUFACTURER_API
@@ -84,18 +89,20 @@ public class GmsCoreSupportPatch {
             = Build.MANUFACTURER.toLowerCase(Locale.ROOT).replace(" ", "-");
 
     /**
-     * GitHub API URL for the latest stable MicroG-RE release.
+     * GitHub API URL for the latest stable MicroG NW release.
+     * NW Patcher: points to the separate MicroG NW repository (NIGHTWALKEROFC/MicroG-NW).
      * The /releases/latest endpoint only returns non-prerelease, non-draft releases.
      */
     private static final String MICROG_LATEST_RELEASE_API_URL =
-            "https://api.github.com/repos/MorpheApp/MicroG-RE/releases/latest";
+            "https://api.github.com/repos/NIGHTWALKEROFC/MicroG-NW/releases/latest";
 
     /**
-     * SHA-256 digest of the signing certificate used by official MicroG-RE releases.
-     * Verified against the release APKs (e.g. 7.1.0 and 7.1.1).
+     * SHA-256 digest of the signing certificate of your MicroG NW releases.
+     * NW Patcher: left empty on purpose, which accepts any MicroG NW (package app.nw.android.gms)
+     * whatever key it is signed with. To pin it to your own key later, paste the lower case
+     * SHA-256 of your MicroG NW signing certificate here (no colons).
      */
-    private static final String OFFICIAL_MICROG_SIGNING_CERT_SHA256 =
-            "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7";
+    private static final String OFFICIAL_MICROG_SIGNING_CERT_SHA256 = "";
 
     /**
      * Other package names that may hold a different MicroG install, which prevents MicroG-RE
@@ -240,7 +247,7 @@ public class GmsCoreSupportPatch {
                 // opening another activity), then on some devices such as Pixel phone Android 10
                 // no toast will be shown and the app will continually relaunch
                 // with the appearance of a hung app.
-                open(context, "https://morphe.software");
+                open(context, MICROG_NW_PAGE_URL);
                 return;
             }
 
@@ -544,6 +551,7 @@ public class GmsCoreSupportPatch {
      */
     @SuppressWarnings("deprecation")
     private static boolean matchesSigningCert(PackageInfo packageInfo) {
+        if (OFFICIAL_MICROG_SIGNING_CERT_SHA256.isEmpty()) return true; // Any signing key is accepted.
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 if (packageInfo.signingInfo == null) return false;
@@ -562,6 +570,7 @@ public class GmsCoreSupportPatch {
     private static boolean matchesAnySigningCert(@Nullable Signature[] signatures) {
         if (signatures == null) return false;
         for (Signature signature : signatures) {
+            if (OFFICIAL_MICROG_SIGNING_CERT_SHA256.isEmpty()) return true;
             if (GmsCoreSupportPatch.OFFICIAL_MICROG_SIGNING_CERT_SHA256.equalsIgnoreCase(
                     sha256Hex(signature.toByteArray()))) {
                 return true;
@@ -871,13 +880,13 @@ public class GmsCoreSupportPatch {
     private static String getGmsCoreDownload() {
         //noinspection SwitchStatementWithTooFewBranches
         return switch (getGmsCoreVendorGroupId()) {
-            case "app.revanced" -> "https://morphe.software/microg";
+            case "app.nw" -> MICROG_NW_PAGE_URL;
             default -> getGmsCoreVendorGroupId() + ".android.gms";
         };
     }
 
     @SuppressWarnings("SameReturnValue")
     private static String getGmsCoreVendorGroupId() {
-        return "app.revanced"; // Modified during patching.
+        return "app.nw"; // Modified during patching.
     }
 }

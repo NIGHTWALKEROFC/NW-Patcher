@@ -234,7 +234,7 @@ fun DialogHostScope.InstalledAppInfoDialog(
     }
 
     val exportFileName = remember(installedApp, appLabel) {
-        installedApp?.exportFileName(appLabel) ?: "morphe_export.apk"
+        installedApp?.exportFileName(appLabel) ?: "nw_export.apk"
     }
 
     // Offered under the name an export would suggest, so the file lands the same either way

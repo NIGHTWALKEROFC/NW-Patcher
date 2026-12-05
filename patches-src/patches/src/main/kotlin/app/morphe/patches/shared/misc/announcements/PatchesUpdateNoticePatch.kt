@@ -16,7 +16,7 @@ import app.morphe.patcher.util.returnEarly
 internal const val PATCHES_UPDATE_NOTICE_EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/PatchesUpdateNoticePatch;"
 
-private const val MANAGER_PACKAGE = "app.morphe.manager"
+private const val MANAGER_PACKAGE = "com.nw.patcher"
 
 private val patchesUpdateNoticeResourcePatch = patch {
     execute {

@@ -37,10 +37,10 @@ const val DEFAULT_BUNDLE_FILE = "patches-bundle.json"
 
 // NW Patcher is a personal build: nothing here points at a server that answers. Requests to the
 // ".invalid" host (reserved by RFC 2606) fail at once and the app carries on offline.
-const val MORPHE_GITHUB_ORG = "nw-patcher"
+const val MORPHE_GITHUB_ORG = "NIGHTWALKEROFC"
 const val MORPHE_GITHUB_URL = "https://$GITHUB_HOST/$MORPHE_GITHUB_ORG"
-const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/nw-patcher"
-const val SOURCE_REPO_URL = "$MORPHE_GITHUB_URL/nw-patcher"
+const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/NW-Patcher"
+const val SOURCE_REPO_URL = "$MORPHE_GITHUB_URL/NW-Patcher"
 
 const val SOURCE_NAME = "NW Patches"
 

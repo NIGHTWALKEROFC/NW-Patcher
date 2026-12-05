@@ -23,7 +23,7 @@ import app.morphe.extension.shared.requests.Requester;
 @SuppressWarnings("unused")
 public class ListenBrainz {
     private static final String BASE_URL = "https://api.listenbrainz.org/";
-    private static final String USER_AGENT = "Morphe/" + Utils.getPatchesReleaseVersion() + " (YTMusic/" + Utils.getAppVersionName() + ")";
+    private static final String USER_AGENT = "NW/" + Utils.getPatchesReleaseVersion() + " (YTMusic/" + Utils.getAppVersionName() + ")";
     private static final String CLIENT_VERSION = Utils.getPatchesReleaseVersion();
     
     public static class TokenValidation {
@@ -147,7 +147,7 @@ public class ListenBrainz {
         if (songId != null && !songId.isBlank()) {
             info.put("origin_url", "https://music.youtube.com/watch?v=" + songId);
         }
-        info.put("submission_client", "Morphe");
+        info.put("submission_client", "NW");
         info.put("submission_client_version", CLIENT_VERSION);
         
         metadata.put("additional_info", info);

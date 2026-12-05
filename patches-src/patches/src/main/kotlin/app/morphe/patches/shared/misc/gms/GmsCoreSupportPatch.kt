@@ -44,9 +44,11 @@ internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/GmsCoreSupportPatch;"
 
 /**
- * Old vendor id for maximum backwards compatibility.
+ * NW Patcher: vendor id of MicroG NW (package "app.nw.android.gms").
+ * Changed from the upstream value "app.revanced". It must match `basePackageName` in
+ * the MicroG NW build.gradle and getGmsCoreVendorGroupId() in the GmsCoreSupportPatch extension.
  */
-internal const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"
+internal const val GMS_CORE_VENDOR_GROUP_ID = "app.nw"
 
 /**
  * A patch that allows patched Google apps to run without root and under a different package name
@@ -543,7 +545,7 @@ fun gmsCoreSupportResourcePatch(
 
                 // GmsCore presence detection in extension.
                 application.appendChild("meta-data") {
-                    setAttribute("android:name", "app.revanced.MICROG_PACKAGE_NAME")
+                    setAttribute("android:name", "$GMS_CORE_VENDOR_GROUP_ID.MICROG_PACKAGE_NAME")
                     setAttribute("android:value", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
                 }
             }
@@ -582,7 +584,7 @@ fun gmsCoreSupportResourcePatch(
                 // The variants are made visible to the package manager by gmsCorePackageQueriesPatch.
                 // Also add the external PoToken provider app to the queries.
                 manifest.elements("queries").firstOrNull()?.let { queries ->
-                    queries.appendChild("package") { setAttribute("android:name", "app.morphe.pot.helper") }
+                    queries.appendChild("package") { setAttribute("android:name", "app.nw.pot.helper") }
                     queries.parent!!.insertChild(queries.index + 1, "uses-permission") {
                         setAttribute("android:name", "android.permission.REQUEST_DELETE_PACKAGES")
                     }

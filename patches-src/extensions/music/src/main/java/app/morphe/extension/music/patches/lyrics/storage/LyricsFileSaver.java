@@ -280,7 +280,7 @@ public final class LyricsFileSaver {
         String name = sanitizeFileName(track.artist() + " - " + track.title());
         String provider;
         if (isGenerated && "ttml".equals(formatType)) {
-            provider = "Morphe";
+            provider = "NW";
         } else {
             provider = sanitizeFileName(lyrics.providerName());
         }

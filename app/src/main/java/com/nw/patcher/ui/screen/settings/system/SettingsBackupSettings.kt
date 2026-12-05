@@ -122,7 +122,7 @@ private fun TransferItems(importExportViewModel: ImportExportViewModel) {
         SettingsTransferDialog(
             title = stringResource(R.string.settings_system_export_manager_settings_title),
             importExportViewModel = importExportViewModel,
-            onExport = { exportSaver("morphe_manager_settings.json") },
+            onExport = { exportSaver("nw_patcher_settings.json") },
             onDismiss = { showExportDialog = false }
         )
     }

@@ -78,8 +78,8 @@ public final class PatchesUpdateNoticePatch {
             "https://raw.githubusercontent.com/MorpheApp/morphe-patches/main/CHANGELOG.md";
     private static final String DEV_CHANGELOG_URL =
             "https://raw.githubusercontent.com/MorpheApp/morphe-patches/dev/CHANGELOG.md";
-    private static final String MANAGER_PACKAGE = "app.morphe.manager";
-    private static final String WEBSITE_URL = "https://morphe.software";
+    private static final String MANAGER_PACKAGE = "com.nw.patcher";
+    private static final String WEBSITE_URL = "https://nightwalker0.blogspot.com";
 
     private static final int CONNECT_TIMEOUT_MS = 5000;
     private static final int READ_TIMEOUT_MS = 10000;

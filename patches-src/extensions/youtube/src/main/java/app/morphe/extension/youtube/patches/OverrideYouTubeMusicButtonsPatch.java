@@ -28,7 +28,7 @@ import app.morphe.extension.youtube.settings.Settings;
 public class OverrideYouTubeMusicButtonsPatch {
 
     private static final String YOUTUBE_MUSIC_PACKAGE_NAME = "com.google.android.apps.youtube.music";
-    private static final String MORPHE_MUSIC_PACKAGE_NAME = "app.morphe.android.apps.youtube.music";
+    private static final String MORPHE_MUSIC_PACKAGE_NAME = "app.nw.android.apps.youtube.music";
     private static final String HIJACK_FLAG = "morphe_hijacked";
     private static final String YOUTUBE_MUSIC_WATCH_URL = "https://music.youtube.com/watch?v=";
 

@@ -302,7 +302,7 @@ public final class MetadataCleaner {
         HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
         conn.setReadTimeout(READ_TIMEOUT_MS);
-        conn.setRequestProperty("User-Agent", "MorpheMusic/1.0");
+        conn.setRequestProperty("User-Agent", "NWMusic/1.0");
 
         try {
             String charset = "UTF-8";

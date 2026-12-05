@@ -178,7 +178,7 @@ private fun applyGetPackageName(oldPackageName: String, classToChange: String) {
 val cloneAppPatch = patch(
     name = "Clone app",
     description = "Changes the app package name to allow installing the same app multiple times. " +
-            "By default \".morphe\" is appended to the package name. Each cloned install must " +
+            "By default \".nw\" is appended to the package name. Each cloned install must " +
             "use a unique package name. Cloning does not work with all apps and using this patch " +
             "may cause app crashes or other unexpected behavior.",
     default = false
@@ -216,7 +216,7 @@ val cloneAppPatch = patch(
         return if (replacementPackageName != packageNameOption.default) {
             replacementPackageName
         } else {
-            "$originalPackageName.morphe"
+            "$originalPackageName.nw"
         }
     }
 
