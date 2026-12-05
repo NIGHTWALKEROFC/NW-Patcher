@@ -134,7 +134,7 @@ class PreferencesManager(
     /** Set once the user has agreed to the third-party notice, after which the community website opens at once. */
     val communityNoticeAcknowledged = booleanPreference("community_notice_acknowledged", false)
 
-    val useExpertMode = booleanPreference("use_expert_mode", false)
+    val useExpertMode = booleanPreference("use_expert_mode", true)
 
     val stripUnusedNativeLibs = booleanPreference("strip_unused_native_libs", false)
 

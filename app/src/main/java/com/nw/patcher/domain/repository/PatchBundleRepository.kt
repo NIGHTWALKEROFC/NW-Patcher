@@ -35,7 +35,7 @@ import com.nw.patcher.patcher.patch.BundleAppMetadata
 import com.nw.patcher.patcher.patch.PatchBundle
 import com.nw.patcher.patcher.patch.PatchBundleInfo
 import com.nw.patcher.patcher.patch.PatchInfo
-import com.nw.patcher.patcher.patch.formFactorsOf
+import com.nw.patcher.patcher.patch.splitsBuildsOf
 import com.nw.patcher.ui.screen.shared.UserMessages
 import com.nw.patcher.ui.viewmodel.BundleSnapshot
 import com.nw.patcher.util.*
@@ -169,10 +169,9 @@ class PatchBundleRepository(
      * The enabled sources scoped to [packageName] at [version].
      *
      * [readFormFactor] reads the build the APK is for, see
-     * [com.nw.patcher.patcher.patch.ApkFormFactorResolver]. It narrows the patches only when
-     * the sources tell builds of the package apart, see [formFactorsOf], and is not called for any
-     * other app, which spares nearly every run reading the APK. The sources are counted together,
-     * as a TV patch in one source and the phone patches of another split the app just the same.
+     * [com.nw.patcher.patcher.patch.ApkFormFactorResolver]. It narrows the patches of a source
+     * only when that source tells builds of the package apart, see [splitsBuildsOf], and is not
+     * called for any other app, which spares nearly every run reading the APK.
      */
     fun scopedBundleInfoFlow(
         packageName: String,
@@ -181,7 +180,7 @@ class PatchBundleRepository(
         readFormFactor: (suspend () -> FormFactor?)? = null
     ) = enabledBundlesInfoFlow.map { bundles ->
         val narrowTo = readFormFactor
-            ?.takeIf { bundles.values.asSequence().flatMap { it.patches }.formFactorsOf(packageName).size > 1 }
+            ?.takeIf { bundles.values.any { it.patches.splitsBuildsOf(packageName) } }
             ?.invoke()
         bundles.map { (_, bundleInfo) ->
             bundleInfo.forPackage(packageName, version, versionCode, narrowTo)

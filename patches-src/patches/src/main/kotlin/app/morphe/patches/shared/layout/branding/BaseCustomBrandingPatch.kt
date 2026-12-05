@@ -147,6 +147,8 @@ private val logger = Logger.getLogger(Patch::class.java.name)
  * @param appLauncherIconNames Launcher icons of the app that can be selected in the app settings,
  * as the icon style name and the mipmap resource name. They are not patch option values,
  * because older app versions do not have them.
+ * @param iconArrayKeySuffix Suffix of the icon preference arrays, for app versions whose
+ * arrays also list the launcher icons of the app.
  */
 internal fun baseCustomBrandingPatch(
     originalLauncherIconName: () -> String,
@@ -161,6 +163,7 @@ internal fun baseCustomBrandingPatch(
     activityAliasNameWithIntents: String,
     preferenceScreen: BasePreferenceScreen.Screen,
     appLauncherIconNames: () -> Map<String, String> = { emptyMap() },
+    iconArrayKeySuffix: () -> String = { "" },
     block: PatchDefinition.() -> Unit,
     executeBlock: () -> Unit = {}
 ): Patch = patch(
@@ -494,9 +497,8 @@ internal fun baseCustomBrandingPatch(
         val useCustomName = customName != null
         val useCustomIcon = customIcon != null
 
-        if (appIconStyle == CUSTOM_USER_ICON_STYLE_NAME && !useCustomIcon) {
-            throw PatchException("The 'Custom' app icon requires the 'Custom icon' option.")
-        }
+        // NW Patcher: 'Custom' without a custom icon keeps the original icon instead of failing the
+        // patch run, see resolveIconStyle.
 
         val preferences = mutableSetOf<BasePreference>()
 
@@ -510,8 +512,7 @@ internal fun baseCustomBrandingPatch(
             ListPreference("morphe_custom_branding_name")
         }
 
-        // YouTube 21.41+ also has launcher icons of its own.
-        val arrayKeySuffix = if (appLauncherIconNames().isEmpty()) "" else "_21_41"
+        val arrayKeySuffix = iconArrayKeySuffix()
 
         if (useCustomIcon) {
             preferences += ListPreference(
@@ -686,9 +687,12 @@ private fun hasMountedNotificationIcon(iconStyle: String, customIcon: String?): 
 /**
  * The icon style to use, resolving the 'Automatic' option value.
  */
-private fun resolveIconStyle(appIconStyle: String?, customIcon: String?): String =
-    appIconStyle
-        ?: if (customIcon != null) CUSTOM_USER_ICON_STYLE_NAME else DEFAULT_ICON_STYLE_NAME
+private fun resolveIconStyle(appIconStyle: String?, customIcon: String?): String = when {
+    appIconStyle == CUSTOM_USER_ICON_STYLE_NAME && customIcon == null -> ORIGINAL_USER_ICON_STYLE_NAME
+    appIconStyle != null -> appIconStyle
+    customIcon != null -> CUSTOM_USER_ICON_STYLE_NAME
+    else -> DEFAULT_ICON_STYLE_NAME
+}
 
 /**
  * The names of the string resources that decide the app name a launcher and the system show.
