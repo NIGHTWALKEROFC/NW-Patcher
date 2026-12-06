@@ -23,6 +23,9 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.value.ImmutableStringEncodedValue
 import java.util.logging.Logger
 
+/** Shown until a real link is entered. */
+private const val LINK_PLACEHOLDER = "https://pastebin.com/raw/ENTER_YOUR_LINK"
+
 private const val EXTENSION_CLASS = "Lcom/updatechecker/UpdateChecker;"
 
 /**
@@ -47,12 +50,15 @@ val nwUpdateCheckerPatch = patch(
             "pastebin raw link entered here (https://pastebin.com/raw/XXXXXXXX).",
     default = true,
 ) {
+    // A required option must have a default: the patcher throws when the value of a required
+    // option without a default is read, which would stop the whole bundle from loading.
     val linkOption = stringOption(
         key = "pastebinLink",
-        default = null,
+        default = LINK_PLACEHOLDER,
         title = "Pastebin raw link",
         description = "The raw link of the paste with the update JSON, for example " +
-                "https://pastebin.com/raw/XXXXXXXX. Use a different paste for each app.",
+                "https://pastebin.com/raw/XXXXXXXX. Use a different paste for each app. " +
+                "Patching stops with an error while this is still the placeholder.",
         required = true,
     ) {
         val link = it?.trim().orEmpty()
@@ -62,7 +68,13 @@ val nwUpdateCheckerPatch = patch(
     extendWith("extensions/all/updatechecker/updatechecker.mpe")
 
     execute {
-        val link = linkOption.value!!.trim()
+        val link = linkOption.value?.trim().orEmpty()
+        if (link.isEmpty() || link == LINK_PLACEHOLDER) {
+            throw PatchException(
+                "Enter your pastebin raw link in the options of \"NW update checker\", " +
+                        "or turn that patch off for this app."
+            )
+        }
 
         // 1. Find the launcher activity in the manifest and make sure the app may use the internet.
         var launcherActivity: String? = null
