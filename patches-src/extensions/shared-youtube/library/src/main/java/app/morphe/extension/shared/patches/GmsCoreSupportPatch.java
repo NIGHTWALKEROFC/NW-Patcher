@@ -74,9 +74,6 @@ public class GmsCoreSupportPatch {
                 .setPackage(GMS_CORE_PACKAGE_NAME);
         return context.getPackageManager().resolveService(intent, 0) != null;
     }
-    /**
-     * NW Patcher: page that explains and links the download of MicroG NW.
-     */
     private static final String MICROG_NW_PAGE_URL
             = "https://nightwalker0.blogspot.com/2026/12/microg-nw.html";
     private static final String DONT_KILL_MY_APP_URL
@@ -90,17 +87,13 @@ public class GmsCoreSupportPatch {
 
     /**
      * GitHub API URL for the latest stable MicroG NW release.
-     * NW Patcher: points to the separate MicroG NW repository (NIGHTWALKEROFC/MicroG-NW).
      * The /releases/latest endpoint only returns non-prerelease, non-draft releases.
      */
     private static final String MICROG_LATEST_RELEASE_API_URL =
             "https://api.github.com/repos/NIGHTWALKEROFC/MicroG-NW/releases/latest";
 
     /**
-     * SHA-256 digest of the signing certificate of your MicroG NW releases.
-     * NW Patcher: left empty on purpose, which accepts any MicroG NW (package app.nw.android.gms)
-     * whatever key it is signed with. To pin it to your own key later, paste the lower case
-     * SHA-256 of your MicroG NW signing certificate here (no colons).
+     * SHA-256 digest of the signing certificate of MicroG NW. Empty accepts any signing key.
      */
     private static final String OFFICIAL_MICROG_SIGNING_CERT_SHA256 = "";
 

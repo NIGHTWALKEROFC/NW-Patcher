@@ -43,11 +43,6 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringRefere
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/GmsCoreSupportPatch;"
 
-/**
- * NW Patcher: vendor id of MicroG NW (package "app.nw.android.gms").
- * Changed from the upstream value "app.revanced". It must match `basePackageName` in
- * the MicroG NW build.gradle and getGmsCoreVendorGroupId() in the GmsCoreSupportPatch extension.
- */
 internal const val GMS_CORE_VENDOR_GROUP_ID = "app.nw"
 
 /**

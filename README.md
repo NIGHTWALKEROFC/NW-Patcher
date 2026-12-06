@@ -1,3 +1,5 @@
+<p align="center"><img src="branding/nw-patcher-logo-1024.png" width="160" alt="NW Patcher"></p>
+
 # NW Patcher
 
 Personal Android patcher with its patches bundled inside the app (no patch downloads).
@@ -36,11 +38,12 @@ file as its default patch source.
 | Package name (`com.nw.patcher`) | `app/build.gradle.kts` (`namespace`, `applicationId`) |
 | Links shown inside patched apps | `patches-src/extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/about/AboutRoutes.java` |
 
-## Logo required
-A patch run does not start until an app logo is chosen for that app
-(Settings, Advanced, Patch options, Custom branding, Icon). The gate is in
-`app/src/main/java/com/nw/patcher/ui/viewmodel/PatchFlow.kt`.
+## NW update checker
+Tick the patch **NW update checker** when patching an app, then enter the raw link of your pastebin
+(`https://pastebin.com/raw/XXXXXXXX`) in its options. Use a different paste for every app. The dialog and
+toast start from the launcher activity of the app; to use another activity, enter its full class name in
+the option **Activity class**.
 
 ## Licence
 GPLv3 with the additional section 7 terms in `NOTICE` and `NOTICE-PATCHES`. This is a modified
-version of the Morphe Manager and Morphe Patches. It is not an official Morphe release.
+version of the Morphe Manager and Morphe Patches.

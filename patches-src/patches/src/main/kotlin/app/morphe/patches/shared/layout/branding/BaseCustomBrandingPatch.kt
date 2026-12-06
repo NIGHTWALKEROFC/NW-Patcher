@@ -497,8 +497,6 @@ internal fun baseCustomBrandingPatch(
         val useCustomName = customName != null
         val useCustomIcon = customIcon != null
 
-        // NW Patcher: 'Custom' without a custom icon keeps the original icon instead of failing the
-        // patch run, see resolveIconStyle.
 
         val preferences = mutableSetOf<BasePreference>()
 

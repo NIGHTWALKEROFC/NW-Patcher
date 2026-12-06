@@ -1,11 +1,3 @@
-# NW Patcher: builds the patches bundle, puts it inside the app, builds and signs the APK.
-# Runs on Codemagic's free Mac machine (mac_mini_m2).
-#
-# One-time setup in Codemagic:
-#   Environment variables, group "nw_secrets":
-#       GITHUB_ACTOR = your GitHub username
-#       GITHUB_TOKEN = classic token with the read:packages scope (Secure)
-#   Code signing identities > Android keystores: the keystore named  nightwalker_keystore
 workflows:
   nw-patcher:
     name: NW Patcher (release APK)

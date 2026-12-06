@@ -51,7 +51,6 @@ import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.PathShape;
 
 @SuppressWarnings("unused")
-/** Modified for NW Patcher: this class now draws the NW logo. */
 public class MorpheSettingsIconVectorDrawable {
     private static final Path PATH_START =
             createPathFromPathData("M3,18.5 L3,5.5 L9.5,18.5 L9.5,5.5");

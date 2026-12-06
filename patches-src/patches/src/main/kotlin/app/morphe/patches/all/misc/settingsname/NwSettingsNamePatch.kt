@@ -1,8 +1,3 @@
-/*
- * NW Patcher: new file, written for NW Patcher (a modified version of Morphe Patches, GPLv3).
- * See the included LICENSE, NOTICE-PATCHES and MODIFICATIONS.md files.
- */
-
 package app.morphe.patches.all.misc.settingsname
 
 import app.morphe.patcher.StringComparisonType

@@ -149,8 +149,6 @@ The image dimensions must be as follows:
             bundleOptions.getOrPut(patchName) { mutableMapOf() }[optionKey] = stored
         }
 
-        // NW Patcher: the Custom Branding options are not offered, and values saved by an earlier
-        // build must not reach the patch, so the patch keeps its own NW name and the original icon.
 
         // Change Header patch options
         putIfSet(PATCH_CHANGE_HEADER, PatchOptionKeys.CUSTOM_HEADER, customHeaderPath(packageName))

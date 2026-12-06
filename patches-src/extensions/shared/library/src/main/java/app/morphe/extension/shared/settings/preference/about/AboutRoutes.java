@@ -31,15 +31,15 @@ class AboutRoutes {
                     "https://www.instagram.com/mohd.rinshann?bqrl=MWg4YW0xdDM1cGt3Ng==")
     );
 
-    private static final String API_URL = "https://api.morphe.software/v2";
+    private static final String API_URL = "https://nw.invalid/api";
     private static final Route.CompiledRoute API_ROUTE_ABOUT = new Route(Route.Method.GET, "/about").compile();
     private static final Route.CompiledRoute API_ROUTE_PEOPLE = new Route(Route.Method.GET, "/people").compile();
 
     private static final String GITHUB_URL = "https://raw.githubusercontent.com";
     private static final Route.CompiledRoute GITHUB_ROUTE_PATCHES = new Route(Route.Method.GET,
             (Utils.isPreReleasePatches()
-                    ? "/MorpheApp/morphe-patches/refs/heads/dev/patches-bundle.json"
-                    : "/MorpheApp/morphe-patches/refs/heads/main/patches-bundle.json")
+                    ? "/NIGHTWALKEROFC/NW-Patcher/refs/heads/main/patches-bundle.json"
+                    : "/NIGHTWALKEROFC/NW-Patcher/refs/heads/main/patches-bundle.json")
     ).compile();
 
     @Nullable
@@ -47,7 +47,7 @@ class AboutRoutes {
     private static volatile long latestPatchesVersionLastCheckedTime;
 
     static boolean hasFetchedPatchersVersion() {
-        if (true) return true; // NW Patcher never checks for patch updates online
+        if (true) return true;
         final long updateCheckFrequency = 5 * 60 * 1000; // 5 minutes.
         final long now = System.currentTimeMillis();
 
@@ -56,7 +56,7 @@ class AboutRoutes {
 
     @Nullable
     static String getLatestPatchesVersion() {
-        if (true) return null; // NW Patcher never checks for patch updates online
+        if (true) return null;
         String version = latestPatchesVersion;
         if (version != null) return version;
 
@@ -99,13 +99,38 @@ class AboutRoutes {
     @Nullable
     private static volatile List<MorpheAboutPreference.WebLink> fetchedLinks;
 
+    private static final String YOUTUBE_PAGE_URL = "https://nightwalker0.blogspot.com/2024/03/youtube-premium.html?m=1";
+    private static final String MUSIC_PAGE_URL = "https://nightwalker0.blogspot.com/2025/09/nwyoutube-music-premium.html?m=1";
+
+    private static List<MorpheAboutPreference.WebLink> withAppLink() {
+        String page = null;
+        String name = null;
+        try {
+            String packageName = Utils.getContext().getPackageName();
+            if (packageName.contains(".youtube.music")) {
+                name = "NWYouTube Music Premium";
+                page = MUSIC_PAGE_URL;
+            } else if (packageName.contains(".youtube")) {
+                name = "NWYouTube Premium";
+                page = YOUTUBE_PAGE_URL;
+            }
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not read the package name", ex);
+        }
+        if (page == null) return NO_CONNECTION_STATIC_LINKS;
+
+        List<MorpheAboutPreference.WebLink> links = new ArrayList<>(NO_CONNECTION_STATIC_LINKS);
+        links.add(1, new MorpheAboutPreference.WebLink(name, page));
+        return links;
+    }
+
     static boolean hasFetchedLinks() {
         return true; // links are fixed in NO_CONNECTION_STATIC_LINKS
     }
 
     static List<MorpheAboutPreference.WebLink> fetchAboutLinks() {
         try {
-            if (true) return NO_CONNECTION_STATIC_LINKS; // no network call
+            return withAppLink(); // no network call
 
             // Check if there is no internet connection.
             if (!Utils.isNetworkConnected()) return NO_CONNECTION_STATIC_LINKS;

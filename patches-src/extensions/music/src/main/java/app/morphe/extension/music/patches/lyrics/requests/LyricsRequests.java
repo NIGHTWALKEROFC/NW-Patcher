@@ -1,7 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/NIGHTWALKEROFC/NW-Patcher/pull/2269
- * https://github.com/MorpheApp/morphe-patches/pull/2625
+ * https://github.com/NIGHTWALKEROFC/NW-Patcher/pull/2625
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -86,7 +86,7 @@ public final class LyricsRequests {
     static String userAgent() {
         return "NW/" + Utils.getAppVersionName()
                 + " (" + Utils.getPatchesReleaseVersion() + ")"
-                + " https://github.com/MorpheApp/morphe-patches";
+                + " https://github.com/NIGHTWALKEROFC/NW-Patcher";
     }
 
     public static String deviceLanguage() {

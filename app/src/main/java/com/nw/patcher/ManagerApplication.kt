@@ -169,7 +169,6 @@ class ManagerApplication : Application() {
                 autoBackup.disable()
             }
 
-            // NW Patcher has no update server, so no update check is ever scheduled
             UpdateCheckWorker.cancel(this@ManagerApplication)
             WorkManager.getInstance(this@ManagerApplication).cancelUniqueWork(LEGACY_AUTO_PATCH_WORK)
         }

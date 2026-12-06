@@ -102,7 +102,7 @@ public final class AiSListRequester {
             connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
             connection.setReadTimeout(READ_TIMEOUT_MS);
             connection.setRequestProperty("Accept-Encoding", "gzip");
-            connection.setRequestProperty("User-Agent", "Morphe-AiSList");
+            connection.setRequestProperty("User-Agent", "NW-AiSList");
 
             final int code = connection.getResponseCode();
             if (code != HttpURLConnection.HTTP_OK) {

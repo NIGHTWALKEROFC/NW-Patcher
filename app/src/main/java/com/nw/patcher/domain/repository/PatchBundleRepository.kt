@@ -596,7 +596,7 @@ class PatchBundleRepository(
 
     /**
      * Copies the patch bundle that ships inside the APK (assets/[BUNDLED_PATCHES_ASSET]) into the
-     * default source, once per installed build. NW Patcher never downloads patches.
+     * default source, once per installed build.
      */
     private suspend fun installBundledPatches() = withContext(Dispatchers.IO) {
         val dir = directoryOf(DEFAULT_SOURCE_UID)

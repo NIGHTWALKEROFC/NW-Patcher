@@ -94,10 +94,10 @@ public class MorpheAboutPreference extends Preference {
     }
 
     // Dummy urls. Tapping one opens the list of people it stands for rather than a page.
-    static final String CREDITS_LINK_PLACEHOLDER_URL = "https://morphe.software/credits/";
-    static final String SUPPORTERS_LINK_PLACEHOLDER_URL = "https://morphe.software/supporters/";
+    static final String CREDITS_LINK_PLACEHOLDER_URL = "https://nw.invalid/credits/";
+    static final String SUPPORTERS_LINK_PLACEHOLDER_URL = "https://nw.invalid/supporters/";
     // Opens Morphe itself, to patch the app again.
-    static final String MANAGER_LINK_PLACEHOLDER_URL = "https://morphe.software/manager/";
+    static final String MANAGER_LINK_PLACEHOLDER_URL = "https://nw.invalid/manager/";
 
     private static String useNonBreakingHyphens(String text) {
         // Replace any dashes with non-breaking dashes, so the English text 'pre-release'

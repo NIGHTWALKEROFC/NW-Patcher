@@ -225,7 +225,7 @@ final class DeArrowVoteRequest {
         try {
             JSONObject body = new JSONObject();
             body.put("userID", SponsorBlockHelpers.getOrGeneratePrivateUserID(Settings.SB_PRIVATE_USER_ID));
-            body.put("userAgent", "Morphe/" + Utils.getAppVersionName());
+            body.put("userAgent", "NW/" + Utils.getAppVersionName());
             body.put("service", "YouTube");
             body.put("videoID", videoId);
             body.put(type, submission);

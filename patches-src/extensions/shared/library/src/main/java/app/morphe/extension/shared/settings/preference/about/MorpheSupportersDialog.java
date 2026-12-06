@@ -24,9 +24,9 @@ class MorpheSupportersDialog extends AboutWebViewDialog {
     /**
      * Where the supporters past the ones listed are, and every anonymous one.
      */
-    private static final String SUPPORTERS_URL = "https://opencollective.com/morpheapp";
+    private static final String SUPPORTERS_URL = "https://nightwalker0.blogspot.com/?m=1";
 
-    private static final String DONATE_URL = "https://morphe.software/donate";
+    private static final String DONATE_URL = "upi://pay?pa=9744250740@fam&pn=NW%20Patcher&cu=INR";
 
     private static String createDialogHtml(Context context, @Nullable AboutRoutes.People people) {
         StringBuilder html = new StringBuilder(AboutDialogStyle.documentStart(context))

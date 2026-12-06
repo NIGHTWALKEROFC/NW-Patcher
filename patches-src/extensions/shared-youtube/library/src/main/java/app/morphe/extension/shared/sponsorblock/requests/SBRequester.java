@@ -243,7 +243,7 @@ public class SBRequester {
 
             HttpURLConnection connection = getConnectionFromRoute(SBRoutes.SUBMIT_SEGMENTS,
                     privateUserID, videoId, category.keyValue, start, end, duration, action.type,
-                    "Morphe/" + Utils.getAppVersionName());
+                    "NW/" + Utils.getAppVersionName());
             final int responseCode = connection.getResponseCode();
 
             if (responseCode == HTTP_STATUS_CODE_SUCCESS) {

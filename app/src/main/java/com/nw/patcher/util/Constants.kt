@@ -35,8 +35,6 @@ const val DEFAULT_BUNDLE_FILE = "patches-bundle.json"
 
 // Project links
 
-// NW Patcher is a personal build: nothing here points at a server that answers. Requests to the
-// ".invalid" host (reserved by RFC 2606) fail at once and the app carries on offline.
 const val MORPHE_GITHUB_ORG = "NIGHTWALKEROFC"
 const val MORPHE_GITHUB_URL = "https://$GITHUB_HOST/$MORPHE_GITHUB_ORG"
 const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/NW-Patcher"
@@ -144,7 +142,6 @@ const val MPP_EXTENSION = "mpp"
 
 const val JSON_EXTENSION = "json"
 
-/** File extensions recognized as APK-family archives that NW Patcher can patch. */
 val APK_EXTENSIONS = setOf("apk", "apks", "xapk", "apkm")
 
 val APK_FILE_MIME_TYPES = arrayOf(
@@ -165,8 +162,6 @@ val MPP_FILE_MIME_TYPES = arrayOf(
 )
 
 
-// ---------------------------------------------------------------------------------------------
-// NW links shown in About. Edit here only.
 // ---------------------------------------------------------------------------------------------
 
 const val NW_BLOG_URL = "https://nightwalker0.blogspot.com/?m=1"

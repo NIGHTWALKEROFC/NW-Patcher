@@ -18,7 +18,5 @@ internal val glowMorpheAnimationResourcePatch = patch {
     dependsOn(versionCheckPatch)
 
     execute {
-        // NW Patcher: the Morphe glow startup animations are Morphe artwork and are not shipped,
-        // so there is nothing to copy.
     }
 }

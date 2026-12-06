@@ -49,7 +49,6 @@ class AboutViewModel(
      * Left to the checks the user starts themselves where they turned the automatic ones off.
      */
     fun checkForUpdate() {
-        // NW Patcher has no update server, so there is nothing to check
     
     }
 

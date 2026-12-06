@@ -54,7 +54,7 @@ public final class RedgifsAudioPatch {
     /**
      * Redgifs binds temporary tokens to the user agent that requested them.
      */
-    private static final String USER_AGENT = "Mozilla/5.0 (Linux; Android) Morphe-Reddit";
+    private static final String USER_AGENT = "Mozilla/5.0 (Linux; Android) NW-Reddit";
 
     /**
      * Tokens are valid for 24 hours.

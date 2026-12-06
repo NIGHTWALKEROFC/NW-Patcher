@@ -2,7 +2,6 @@ package com.nw.patcher.util
 
 import android.content.Context
 
-/** NW Patcher has no push messaging. Kept as a stub so existing callers compile. */
 @Suppress("UnusedReceiverParameter")
 fun Context.hasGooglePlayServices(): Boolean = false
 

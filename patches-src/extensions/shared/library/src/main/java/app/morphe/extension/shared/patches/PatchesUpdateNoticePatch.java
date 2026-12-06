@@ -75,9 +75,9 @@ public final class PatchesUpdateNoticePatch {
      * The main branch changelog lists the stable releases, the dev branch changelog also the dev releases.
      */
     private static final String STABLE_CHANGELOG_URL =
-            "https://raw.githubusercontent.com/MorpheApp/morphe-patches/main/CHANGELOG.md";
+            "https://raw.githubusercontent.com/NIGHTWALKEROFC/NW-Patcher/main/CHANGELOG.md";
     private static final String DEV_CHANGELOG_URL =
-            "https://raw.githubusercontent.com/MorpheApp/morphe-patches/dev/CHANGELOG.md";
+            "https://raw.githubusercontent.com/NIGHTWALKEROFC/NW-Patcher/main/CHANGELOG.md";
     private static final String MANAGER_PACKAGE = "com.nw.patcher";
     private static final String WEBSITE_URL = "https://nightwalker0.blogspot.com";
 
@@ -484,7 +484,7 @@ public final class PatchesUpdateNoticePatch {
                 return;
             }
         } catch (Exception ex) {
-            Logger.printInfo(() -> "Could not open Morphe Manager", ex);
+            Logger.printInfo(() -> "Could not open NW Patcher", ex);
         }
 
         Utils.openLink(WEBSITE_URL);

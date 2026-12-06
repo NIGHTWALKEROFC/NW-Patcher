@@ -7,7 +7,6 @@
 
 package com.nw.patcher.ui.screen.settings.system
 
-/** The lists the About screen once offered. NW Patcher has no contributors or supporters screen. */
 enum class PeopleList {
     CONTRIBUTORS,
     SUPPORTERS

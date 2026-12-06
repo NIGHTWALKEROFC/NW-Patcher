@@ -38,11 +38,10 @@ final class AboutDialogStyle {
     }
 
     /**
-     * Morphe logo gradient, which the logo is drawn in and an app without a usable accent of its
-     * own takes its accent from.
+     * NW logo colors, which an app without a usable accent of its own takes its accent from.
      */
-    private static final String MORPHE_BLUE = "#1E5AA8";
-    private static final String MORPHE_TEAL = "#00AFAE";
+    private static final String MORPHE_BLUE = "#5B3DF5";
+    private static final String MORPHE_TEAL = "#8B6CFF";
 
     // The yellow of a Mega Supporter, the warning color of Morphe's own dark and light themes.
     private static final String MEGA_DARK = "#F5BD48";
@@ -165,25 +164,18 @@ final class AboutDialogStyle {
             + "});});</script>";
 
     /**
-     * The mark of the Morphe logo, drawn in place so it needs no network and is there from the start.
+     * The NW logo, drawn in place so it needs no network.
      */
-    static final String LOGO = "<svg viewBox='63 88 386 340'>"
-            + "<defs><linearGradient id='morphe-mark' gradientUnits='userSpaceOnUse' x1='83' y1='216' x2='429' y2='216'>"
-            + "<stop offset='0' stop-color='" + MORPHE_BLUE + "'/><stop offset='1' stop-color='" + MORPHE_TEAL + "'/>"
-            + "</linearGradient></defs>"
-            + "<path fill='" + MORPHE_BLUE + "' d='M123,140 c-21,0 -39,17 -40,38 v192 c1,21 19,38 40,38 21,0 39,-17 "
-            + "40,-38 V178 c-1,-21 -19,-38 -40,-38 z'/>"
-            + "<path fill='" + MORPHE_TEAL + "' d='M349,285 v85 c1,21 19,38 40,38 21,0 39,-17 40,-38 V182 c-11,-14 "
-            + "-74,63 -80,103 z'/>"
-            + "<path fill='url(#morphe-mark)' d='M127,108 c-34,0 -44,25 -44,40 v54 c30,-33 75,27 80,33 28,32 44,87 "
-            + "93,89 48,-2 67,-56 93,-89 0,0 45,-74 80,-80 0,-28 -11,-47 -44,-47 -34,0 -58,50 -75,72 -17,22 -25,46 "
-            + "-54,46 -29,0 -38,-25 -54,-46 -17,-22 -41,-72 -75,-72 z'/>"
-            + "</svg>";
+    static final String LOGO = "<svg viewBox='16 26 76 56'>"
+            + "<g fill='none' stroke='" + MORPHE_BLUE + "' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'>"
+            + "<path d='M24,72 V36 L46,72 V36'/>"
+            + "<path d='M56,36 L62,72 L70,48 L78,72 L84,36'/>"
+            + "</g></svg>";
 
     /**
      * Dummy url of the button closing a dialog.
      */
-    static final String CLOSE_LINK_PLACEHOLDER_URL = "https://morphe.software/close/";
+    static final String CLOSE_LINK_PLACEHOLDER_URL = "https://nw.invalid/close/";
 
     /**
      * @param centered Whether the content and its footer stand together in the middle of the
@@ -339,7 +331,7 @@ final class AboutDialogStyle {
      * The accent of icons and highlights: the one the theme of the app gives its own controls,
      * which the sliders of the Morphe settings take too, so the page matches the settings it is
      * opened from. An app whose accent would not show on the background of the page gets a color
-     * of the Morphe logo instead.
+     * of the NW logo instead.
      */
     @ColorInt
     private static int accentColor(Context context) {

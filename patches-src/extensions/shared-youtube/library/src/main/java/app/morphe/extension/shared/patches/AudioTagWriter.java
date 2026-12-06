@@ -256,7 +256,7 @@ final class AudioTagWriter {
      * Byte offset of the pre-skip in the Opus identification header.
      */
     private static final int OPUS_HEAD_PRE_SKIP_OFFSET = 10;
-    private static final String VENDOR = "Morphe";
+    private static final String VENDOR = "NW";
     /**
      * Front cover, in the picture block of the Vorbis comment.
      */

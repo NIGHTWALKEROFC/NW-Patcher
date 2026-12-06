@@ -51,7 +51,7 @@ import kotlin.jvm.functions.Function2;
 @SuppressWarnings({"deprecation", "unused"})
 public class RedditActivityHook {
     private static final Drawable MORPHE_ICON = MorpheSettingsIconVectorDrawable.getIcon();
-    private static final String MORPHE_LABEL = "Morphe";
+    private static final String MORPHE_LABEL = "NW";
     private static final String EXTRA_INITIAL_URL = "com.reddit.extra.initial_url";
     private static final String PRIVACY_POLICY_URI = Objects.requireNonNull(
             ResourceUtils.getString("privacy_policy_uri"));
